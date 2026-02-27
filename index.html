@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cherry Sweet Jewelry | Handcrafted Elegance</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons UMD Build -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Delius+Swash+Caps&display=swap" rel="stylesheet"');
+        
+        :root {
+            --brand-gold: #D4AF37;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Delius Swash Caps', serif;
+        }
+
+        .cart-drawer {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        .product-card:hover .add-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d1d1;
+            border-radius: 10px;
+        }
+
+        /* Modal animation */
+        .modal-enter {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-serif tracking-widest uppercase text-stone-800">Cherry Sweet</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium">
+                    <a href="#collections" class="hover:text-amber-700 transition">Collections</a>
+                    <a href="#about" class="hover:text-amber-700 transition">Our Story</a>
+                    <a href="#contact" class="hover:text-amber-700 transition">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-5">
+                    <button id="search-toggle" class="p-2 hover:bg-stone-100 rounded-full transition">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <button id="cart-toggle" class="p-2 hover:bg-stone-100 rounded-full transition relative">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-count" class="absolute top-0 right-0 bg-amber-700 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1697713465161-d872b22723a2?fm=jpg&q=60&w=3000&auto=format&fit=crop" 
+             alt="Hero Jewelry" 
+             class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/30"></div>
+        <div class="relative z-10 text-center text-white px-4">
+            <h1 class="text-5xl md:text-7xl mb-6">Eternal Brilliance</h1>
+            <p class="text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light tracking-wide">
+                Handcrafted pieces designed to tell your unique story. Discover our Spring 2026 Collection.
+            </p>
+            <a href="#collections" class="inline-block bg-white text-stone-900 px-10 py-4 rounded-full text-sm uppercase tracking-widest font-semibold hover:bg-stone-100 transition-all transform hover:scale-105">
+                Shop the Collection
+            </a>
+        </div>
+    </header>
+
+    <!-- Product Grid -->
+    <main id="collections" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl mb-4">The Essentials</h2>
+            <div class="w-16 h-1 bg-amber-700 mx-auto"></div>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <!-- Products injected via JS -->
+        </div>
+    </main>
+
+    <!-- About Section -->
+    <section id="about" class="bg-white py-24 border-y border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1742626183125-7121ea8139f9?fm=jpg&q=60&w=3000&auto=format&fit=crop" 
+                     alt="Craftsmanship" 
+                     class="rounded-lg shadow-2xl">
+            </div>
+            <div class="md:w-1/2">
+                <span class="text-amber-700 uppercase tracking-[0.3em] text-xs font-bold mb-4 block">The Process</span>
+                <h2 class="text-4xl mb-6 leading-tight">Designed with Heart, <br>Forged with Precision</h2>
+                <p class="text-stone-600 mb-8 leading-relaxed">
+                    At Cherry Sweet, every piece is more than just an accessory—it's a celebration of craftsmanship. We source sustainable materials and hand-forge every setting to ensure a lifetime of sparkle.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-16 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 text-center md:text-left">
+            <div>
+                <span class="text-white text-xl font-serif tracking-widest uppercase block mb-6">Cherry Sweet</span>
+                <p class="text-sm leading-relaxed">Modern jewelry for everyday moments.</p>
+            </div>
+            <div>
+                <h4 class="text-white uppercase tracking-widest text-xs font-bold mb-6">Customer Care</h4>
+                <ul class="space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Shipping Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Returns</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white uppercase tracking-widest text-xs font-bold mb-6">Stay Connected</h4>
+                <div class="flex justify-center md:justify-start space-x-4">
+                    <a href="#" class="hover:text-white transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="hover:text-white transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white uppercase tracking-widest text-xs font-bold mb-6">Newsletter</h4>
+                <div class="flex border-b border-stone-700 pb-2">
+                    <input type="email" placeholder="Your email" class="bg-transparent border-none outline-none text-sm w-full text-white">
+                    <button class="hover:text-white transition"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-stone-800 text-center text-[10px] uppercase tracking-widest">
+            &copy; 2026 Cherry Sweet Jewelry. Portfolio Showcase.
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-[60] hidden transition-opacity"></div>
+    <div id="cart-drawer" class="fixed right-0 top-0 h-full w-full max-w-md bg-white z-[70] cart-drawer shadow-2xl p-8 flex flex-col">
+        <div class="flex justify-between items-center mb-8">
+            <h3 class="text-2xl font-serif">Your Bag</h3>
+            <button id="cart-close" class="p-2 hover:bg-stone-100 rounded-full transition">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <div id="cart-items" class="flex-grow overflow-y-auto space-y-6 pr-2">
+            <!-- Cart items -->
+            <div class="text-center text-stone-400 py-12">Your bag is empty.</div>
+        </div>
+
+        <div class="border-t border-stone-100 pt-6 mt-6">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-sm uppercase tracking-widest font-semibold">Subtotal</span>
+                <span id="cart-total" class="text-xl font-medium">$0.00</span>
+            </div>
+            <button id="checkout-btn" class="w-full bg-stone-900 text-white py-4 rounded-full uppercase tracking-widest text-sm font-bold hover:bg-stone-800 transition disabled:opacity-50" disabled>
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-stone-900/90 backdrop-blur-sm"></div>
+        <div class="relative bg-white w-full max-w-md p-8 rounded-2xl text-center modal-enter">
+            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="shield-check" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-2xl font-serif mb-4">Secure Checkout</h3>
+            <p class="text-stone-600 mb-8">Ready to transition to Stripe. In a live production environment, this button would securely hand off the session to a payment processor.</p>
+            <button id="modal-close" class="w-full bg-stone-900 text-white py-4 rounded-full uppercase tracking-widest text-sm font-bold">
+                Return to Shop
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="fixed bottom-8 right-8 bg-stone-900 text-white px-6 py-3 rounded-lg shadow-xl z-[100] transform translate-y-24 transition-transform duration-300">
+        Item added to bag!
+    </div>
+
+    <!-- Logic -->
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Gold Butterfly Pendant",
+                price: 185.00,
+                category: "Necklaces",
+                image: "https://images.unsplash.com/photo-1757892798112-347d0ea56003?fm=jpg&q=60&w=3000&auto=format&fit=crop"
+            },
+            {
+                id: 2,
+                name: "Pearl Hoop Earrings",
+                price: 120.00,
+                category: "Earrings",
+                image: "https://images.unsplash.com/photo-1665198112626-3c5c26a53f62?fm=jpg&q=60&w=3000&auto=format&fit=crop"
+            },
+            {
+                id: 3,
+                name: "Minimalist Heart Ring",
+                price: 95.00,
+                category: "Rings",
+                image: "https://images.unsplash.com/photo-1631982690223-8aa4be0a2497?fm=jpg&q=60&w=3000"
+            },
+            {
+                id: 4,
+                name: "Geometric Studs",
+                price: 75.00,
+                category: "Earrings",
+                image: "https://images.unsplash.com/photo-1682823545337-eeec2bacc4f3?fm=jpg&q=60&w=3000&auto=format&fit=crop"
+            },
+            {
+                id: 5,
+                name: "Gold Chain Stack",
+                price: 240.00,
+                category: "Necklaces",
+                image: "https://images.unsplash.com/photo-1603974372039-adc49044b6bd?fm=jpg&q=60&w=3000"
+            },
+            {
+                id: 6,
+                name: "Rose Gold Statement",
+                price: 155.00,
+                category: "Rings",
+                image: "https://images.unsplash.com/photo-1645748655075-028239d18db2?fm=jpg&q=60&w=3000"
+            }
+        ];
+
+        let cart = [];
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card group relative bg-white p-4 rounded-xl border border-stone-100 hover:shadow-xl transition-all duration-300">
+                    <div class="aspect-square w-full mb-6 overflow-hidden rounded-lg bg-stone-100">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-amber-700 font-bold">${product.category}</span>
+                            <h3 class="text-lg font-medium text-stone-800">${product.name}</h3>
+                        </div>
+                        <span class="text-stone-900 font-semibold">$${product.price.toFixed(2)}</span>
+                    </div>
+                    <button onclick="addToCart(${product.id})" class="add-btn mt-4 w-full bg-stone-900 text-white py-3 rounded-lg text-xs uppercase tracking-widest font-bold md:opacity-0 md:translate-y-4 transition-all duration-300 hover:bg-stone-800">
+                        Add to Bag
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function updateCartUI() {
+            const itemsContainer = document.getElementById('cart-items');
+            const count = document.getElementById('cart-count');
+            const totalDisplay = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<div class="text-center text-stone-400 py-12">Your bag is empty.</div>';
+                count.classList.add('hidden');
+                totalDisplay.textContent = '$0.00';
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            count.classList.remove('hidden');
+            count.textContent = cart.reduce((acc, i) => acc + i.quantity, 0);
+            checkoutBtn.disabled = false;
+
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-4">
+                    <img src="${item.image}" class="w-16 h-16 object-cover rounded-lg border border-stone-100">
+                    <div class="flex-grow">
+                        <h4 class="text-xs font-semibold">${item.name}</h4>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex items-center space-x-3 border border-stone-200 rounded-full px-2 py-0.5">
+                                <button onclick="changeQty(${item.id}, -1)" class="text-stone-400 text-xs">-</button>
+                                <span class="text-[10px] font-bold">${item.quantity}</span>
+                                <button onclick="changeQty(${item.id}, 1)" class="text-stone-400 text-xs">+</button>
+                            </div>
+                            <span class="text-xs font-medium">$${(item.price * item.quantity).toFixed(2)}</span>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-stone-300 hover:text-red-500">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((acc, i) => acc + (i.price * i.quantity), 0);
+            totalDisplay.textContent = `$${total.toFixed(2)}`;
+            if(window.lucide) lucide.createIcons();
+        }
+
+        window.addToCart = (id) => {
+            const product = products.find(p => p.id === id);
+            const item = cart.find(i => i.id === id);
+            if (item) item.quantity += 1; else cart.push({ ...product, quantity: 1 });
+            updateCartUI();
+            showNotification(`Added ${product.name} to bag`);
+        };
+
+        window.changeQty = (id, delta) => {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) removeFromCart(id);
+            }
+            updateCartUI();
+        };
+
+        window.removeFromCart = (id) => {
+            cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        };
+
+        function showNotification(msg) {
+            const el = document.getElementById('notification');
+            el.textContent = msg;
+            el.classList.remove('translate-y-24');
+            setTimeout(() => el.classList.add('translate-y-24'), 3000);
+        }
+
+        window.onload = () => {
+            if (window.lucide) lucide.createIcons();
+            
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const modal = document.getElementById('checkout-modal');
+
+            function toggleCart() {
+                drawer.classList.toggle('open');
+                overlay.classList.toggle('hidden');
+                document.body.classList.toggle('overflow-hidden');
+            }
+
+            document.getElementById('cart-toggle').onclick = toggleCart;
+            document.getElementById('cart-close').onclick = toggleCart;
+            overlay.onclick = toggleCart;
+
+            document.getElementById('checkout-btn').onclick = () => {
+                toggleCart();
+                modal.classList.replace('hidden', 'flex');
+            };
+
+            document.getElementById('modal-close').onclick = () => {
+                modal.classList.replace('flex', 'hidden');
+            };
+
+            renderProducts();
+            updateCartUI();
+        };
+    </script>
+</body>
+</html>
